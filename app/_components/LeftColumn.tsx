@@ -34,16 +34,17 @@ export default function LeftColumn() {
             </span>
           ))}
         </h1>
-        <p className="text-xl font-medium text-muted">{profile.role}</p>
+        <p className="text-xl leading-6 font-medium text-muted">{profile.role}</p>
       </div>
       <p className="text-[17px] leading-[1.6] text-body">{profile.bio}</p>
       <ul className="flex flex-wrap gap-2">
         {profile.tools.map((tool) => (
           <li
             key={tool.name}
-            className="flex items-center gap-1.5 rounded-lg border border-line bg-surface px-2.5 py-[5px] text-[13px] font-medium text-ink"
+            className="flex items-center gap-1.5 rounded-lg border border-line bg-surface px-2.5 py-[5px] text-[13px] leading-4 font-medium text-ink"
           >
             <span
+              aria-hidden
               className="size-3.5 rounded"
               style={{ backgroundColor: tool.color }}
             />
@@ -51,11 +52,11 @@ export default function LeftColumn() {
           </li>
         ))}
       </ul>
-      <p className="flex items-center gap-2 text-sm font-medium text-body">
+      <p className="flex items-center gap-2 text-sm leading-[17px] font-medium text-body">
         <span className="size-2 rounded-full bg-live" />
         {profile.workingHours}
       </p>
-      <div className="flex items-start gap-2.5 text-[15px]">
+      <div className="flex items-start gap-2.5 text-[15px] leading-[18px]">
         <a
           href="#contact"
           className="rounded-full bg-ink px-[22px] py-3 font-semibold text-white"
@@ -71,12 +72,14 @@ export default function LeftColumn() {
         </MaybeLink>
       </div>
       <section className="flex flex-col gap-2">
-        <h2 className="text-[11px] font-semibold tracking-[0.08em] text-faint uppercase">
+        <h2 className="text-[11px] leading-[13px] font-semibold tracking-[0.08em] text-faint uppercase">
           Highlights
         </h2>
         {profile.highlights.map((h) => (
           <p key={h.text} className="flex gap-2 text-[13px] leading-[1.45] text-muted">
-            <span className="font-semibold text-ink">{h.icon}</span>
+            <span aria-hidden className="font-semibold text-ink">
+              {h.icon}
+            </span>
             {h.text}
           </p>
         ))}
