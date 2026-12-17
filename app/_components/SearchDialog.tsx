@@ -20,15 +20,18 @@ export default function SearchDialog({ entries, open, onClose }: Props) {
   }, [open]);
 
   const choose = (entry: SearchEntry) => {
-    location.hash = entry.href;
     dialogRef.current?.close();
+    location.hash = entry.href;
+    document.querySelector(entry.href)?.scrollIntoView();
   };
 
   const onKeyDown = (e: React.KeyboardEvent) => {
     if (e.key === "ArrowDown" || e.key === "ArrowUp") {
       e.preventDefault();
       const step = e.key === "ArrowDown" ? 1 : -1;
-      setActive(Math.max(0, Math.min(results.length - 1, current + step)));
+      const next = Math.max(0, Math.min(results.length - 1, current + step));
+      setActive(next);
+      document.getElementById(`search-option-${next}`)?.scrollIntoView({ block: "nearest" });
     } else if (e.key === "Enter" && results[current]) {
       e.preventDefault();
       choose(results[current]);
@@ -52,7 +55,7 @@ export default function SearchDialog({ entries, open, onClose }: Props) {
       <input
         autoFocus
         role="combobox"
-        aria-expanded
+        aria-expanded={results.length > 0}
         aria-controls="search-results"
         aria-activedescendant={results[current] ? `search-option-${current}` : undefined}
         aria-label="Search the site"
@@ -66,10 +69,10 @@ export default function SearchDialog({ entries, open, onClose }: Props) {
         className="w-full border-b border-line px-5 py-4 text-[15px] text-ink outline-none placeholder:text-faint"
       />
       <ul id="search-results" role="listbox" className="max-h-[320px] overflow-y-auto p-2">
-        {results.length === 0 && <li className="px-3 py-6 text-center text-sm text-muted">No results</li>}
+        {results.length === 0 && <li role="presentation" className="px-3 py-6 text-center text-sm text-muted">No results</li>}
         {results.map((entry, i) => (
           <li
-            key={`${entry.group}-${entry.label}`}
+            key={`${entry.group}-${entry.href}-${entry.label}`}
             id={`search-option-${i}`}
             role="option"
             aria-selected={i === current}
