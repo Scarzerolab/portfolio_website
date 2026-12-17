@@ -10,10 +10,11 @@ test("parseEmphasis splits bold runs", () => {
   expect(parseEmphasis("plain")).toEqual([{ text: "plain", bold: false }]);
 });
 
-test("every provided link is https or mailto", () => {
+test("every provided link is https, the resume path or a plain email", () => {
   const all = [...Object.values(links.companies), ...Object.values(links.projects),
     links.x, links.linkedin, links.github, links.calendly, links.viewAllExperience];
   for (const l of all) if (l !== null) expect(l).toMatch(/^https:\/\//);
+  if (links.resume !== null) expect(links.resume).toMatch(/^https:\/\/|^\/resume\.pdf$/);
   if (links.email !== null) expect(links.email).toMatch(/^[^@\s]+@[^@\s]+$/);
 });
 

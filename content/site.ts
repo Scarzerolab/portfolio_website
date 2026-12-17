@@ -1,3 +1,25 @@
+import type { Links } from "./links";
+
+type Experience = {
+  id: keyof Links["companies"];
+  company: string;
+  role: string;
+  period: string;
+  location: string;
+  logo: string;
+  tech: string[];
+  bullets: string[];
+};
+
+type Project = {
+  id: keyof Links["projects"];
+  title: string;
+  body: string;
+  stack: string[];
+  image: string;
+  linkKind: "web" | "github";
+};
+
 export const site = {
   profile: {
     nameLines: ["Putu Gde", "Trahwidhi"],
@@ -60,7 +82,7 @@ export const site = {
         "Contributed to 85% of the three main stages of the website workflow: **initial development, revisions and final publication**.",
       ],
     },
-  ],
+  ] satisfies Experience[],
   competencies: [
     { icon: "◇", title: "Fullstack Development", body: "Frontend to database: Next.js and React on top of Bun, Hono, Laravel and Postgres." },
     { icon: "{ }", title: "Backend Engineering", body: "Fast, typed APIs with clear contracts, caching with Redis and solid error handling." },
@@ -106,7 +128,7 @@ export const site = {
       image: "/images/project-bbw.webp",
       linkKind: "web",
     },
-  ],
+  ] satisfies Project[],
   about: {
     paragraphs: [
       "I'm a software engineer with 2+ years across blockchain, fullstack and backend work at ChainDoX, Mitra Prodin and Megatha Tech & Web3. At ChainDoX I'm building an electronic trade document platform: I integrated the TradeTrust Token Registry and set up our own XDC RPC production node, cutting RPC costs by about 80%.",
