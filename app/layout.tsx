@@ -9,7 +9,7 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: "Putu Gde Trahwidhi · Fullstack Developer",
+  title: `${site.profile.nameLines.join(" ")} · ${site.profile.role}`,
   description: site.profile.bio,
 };
 
