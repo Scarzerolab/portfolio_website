@@ -27,8 +27,9 @@ export default function Projects() {
                   <Image
                     src={p.image}
                     alt={`${p.title} screenshot`}
-                    width={344}
-                    height={180}
+                    width={688}
+                    height={360}
+                    sizes="(min-width: 1024px) 344px, 100vw"
                     className="h-[180px] w-[calc(100%-26px)] rounded-t-[10px] bg-[#2a2a2c] object-cover"
                   />
                 </div>
@@ -60,7 +61,11 @@ export default function Projects() {
                   </ul>
                 </div>
                 <div className="flex justify-end">
-                  <ProjectLink href={href} className="text-sm leading-[17px] font-semibold text-muted">
+                  <ProjectLink
+                    href={href}
+                    aria-label={href ? `View details: ${p.title}` : undefined}
+                    className="text-sm leading-[17px] font-semibold text-muted"
+                  >
                     View details →
                   </ProjectLink>
                 </div>
