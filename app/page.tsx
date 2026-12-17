@@ -12,7 +12,7 @@ export default function Home() {
       <Navbar entries={searchEntries(site)} />
       <main className="grid gap-10 lg:grid-cols-[360px_1fr]">
         <LeftColumn />
-        <div className="flex flex-col gap-24">
+        <div className="flex min-w-0 flex-col gap-24">
           <Experience />
           <Competencies />
           <section id="projects" className="scroll-mt-28" />

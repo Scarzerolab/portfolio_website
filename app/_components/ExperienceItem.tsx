@@ -12,9 +12,9 @@ export default function ExperienceItem({ item, href }: { item: Item; href: strin
 
   return (
     <div className="flex flex-col gap-[18px]">
-      <div className="flex items-center gap-4">
+      <div className="flex flex-wrap items-center gap-x-4 gap-y-3 md:flex-nowrap">
         <Image src={item.logo} alt="" width={52} height={52} className="size-[52px] shrink-0 rounded-xl" />
-        <div className="flex min-w-0 flex-1 flex-col gap-1">
+        <div className="flex min-w-[150px] flex-1 flex-col gap-1">
           <div className="flex items-center gap-2">
             <h3 className="text-lg leading-[22px] font-bold text-ink">{item.company}</h3>
             {href && (
@@ -31,7 +31,7 @@ export default function ExperienceItem({ item, href }: { item: Item; href: strin
             <button
               type="button"
               aria-expanded={open}
-              aria-label={`${item.company} details`}
+              aria-label={`Toggle ${item.company} details`}
               onClick={() => setOpen(!open)}
               className={`text-sm leading-[17px] font-medium text-faint transition-transform duration-300 motion-reduce:transition-none ${open ? "" : "rotate-180"}`}
             >
@@ -40,7 +40,7 @@ export default function ExperienceItem({ item, href }: { item: Item; href: strin
           </div>
           <p className="text-[15px] leading-[18px] text-muted">{item.role}</p>
         </div>
-        <div className="flex w-[200px] shrink-0 flex-col gap-1 text-right text-sm leading-[17px]">
+        <div className="flex w-full flex-col gap-1 text-sm leading-[17px] md:w-[200px] md:shrink-0 md:text-right">
           <p className="font-medium text-body">{item.period}</p>
           <p className="text-muted">{item.location}</p>
         </div>

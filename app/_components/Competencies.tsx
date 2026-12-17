@@ -18,7 +18,7 @@ export default function Competencies() {
             </span>
             <div className="flex flex-col gap-1">
               <h3 className="text-[15px] leading-[18px] font-bold text-ink">{c.title}</h3>
-              <p className="text-[13px] leading-[1.5] text-muted">{c.body}</p>
+              <p className="text-[13px] leading-5 text-muted">{c.body}</p>
             </div>
           </li>
         ))}
