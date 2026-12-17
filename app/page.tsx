@@ -2,6 +2,7 @@ import { site } from "@/content/site";
 import { searchEntries } from "@/lib/search";
 import About from "./_components/About";
 import Competencies from "./_components/Competencies";
+import Contact from "./_components/Contact";
 import Experience from "./_components/Experience";
 import Footer from "./_components/Footer";
 import LeftColumn from "./_components/LeftColumn";
@@ -19,7 +20,7 @@ export default function Home() {
           <Competencies />
           <Projects />
           <About />
-          <section id="contact" className="scroll-mt-28" />
+          <Contact />
         </div>
       </main>
       <div className="mt-[72px]">
