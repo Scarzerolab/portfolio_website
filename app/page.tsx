@@ -1,5 +1,7 @@
 import { site } from "@/content/site";
 import { searchEntries } from "@/lib/search";
+import Competencies from "./_components/Competencies";
+import Experience from "./_components/Experience";
 import Footer from "./_components/Footer";
 import LeftColumn from "./_components/LeftColumn";
 import Navbar from "./_components/Navbar";
@@ -11,8 +13,8 @@ export default function Home() {
       <main className="grid gap-10 lg:grid-cols-[360px_1fr]">
         <LeftColumn />
         <div className="flex flex-col gap-24">
-          <section id="work" className="scroll-mt-28" />
-          <section id="competencies" className="scroll-mt-28" />
+          <Experience />
+          <Competencies />
           <section id="projects" className="scroll-mt-28" />
           <section id="about" className="scroll-mt-28" />
           <section id="contact" className="scroll-mt-28" />
