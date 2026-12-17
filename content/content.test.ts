@@ -38,3 +38,11 @@ test("content matches design counts", () => {
   expect(site.projects.map(p => p.title)).toEqual(["NekoTip", "Multos", "Personal Finance Manager", "Bali Blockchain Weeks"]);
   expect(site.experience[0].bullets[1]).toContain("**80%**");
 });
+
+test("every tool icon is a real SVG file", async () => {
+  for (const tool of site.profile.tools) {
+    const file = Bun.file(`public${tool.icon}`);
+    expect(await file.exists()).toBe(true);
+    expect(await file.text()).toContain("<svg");
+  }
+});

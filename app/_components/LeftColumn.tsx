@@ -2,17 +2,18 @@ import Image from "next/image";
 import type { ComponentProps } from "react";
 import { links } from "@/content/links";
 import { site } from "@/content/site";
+import SocialIcon from "./SocialIcon";
 import StickyColumn from "./StickyColumn";
 
 function MaybeLink({ href, ...props }: ComponentProps<"a">) {
   return href ? <a href={href} {...props} /> : <span {...props} />;
 }
 
-const socials = [
-  { label: "X", name: "X", href: links.x },
-  { label: "LinkedIn", name: "in", href: links.linkedin },
-  { label: "GitHub", name: "GH", href: links.github },
-  { label: "Email", name: "@", href: links.email && `mailto:${links.email}` },
+const socials: { label: string; icon: ComponentProps<typeof SocialIcon>["name"]; href: string | null }[] = [
+  { label: "X", icon: "x", href: links.x },
+  { label: "LinkedIn", icon: "linkedin", href: links.linkedin },
+  { label: "GitHub", icon: "github", href: links.github },
+  { label: "Email", icon: "email", href: links.email && `mailto:${links.email}` },
 ];
 
 export default function LeftColumn() {
@@ -44,11 +45,7 @@ export default function LeftColumn() {
             key={tool.name}
             className="flex items-center gap-1.5 rounded-lg border border-line bg-surface px-2.5 py-[5px] text-[13px] leading-4 font-medium text-ink"
           >
-            <span
-              aria-hidden
-              className="size-3.5 rounded"
-              style={{ backgroundColor: tool.color }}
-            />
+            <Image src={tool.icon} alt="" width={14} height={14} className="size-3.5 object-contain" />
             {tool.name}
           </li>
         ))}
@@ -91,9 +88,9 @@ export default function LeftColumn() {
             key={s.label}
             href={s.href ?? undefined}
             aria-label={s.label}
-            className="flex size-10 items-center justify-center rounded-[10px] border border-line bg-white text-[13px] font-semibold text-ink"
+            className="flex size-10 items-center justify-center rounded-[10px] border border-line bg-white text-ink"
           >
-            {s.name}
+            <SocialIcon name={s.icon} />
           </MaybeLink>
         ))}
       </div>
