@@ -6,10 +6,14 @@ const levelColor = ["bg-[#ededed]", "bg-[#d4d4d8]", "bg-[#a1a1aa]", "bg-[#52525b
 
 export default async function GitHubCard() {
   "use cache";
-  cacheLife("hours");
 
   const username = links.githubUsername;
   const data = username ? await getContributions(username) : null;
+  if (username && !data) {
+    cacheLife({ stale: 60, revalidate: 60, expire: 300 });
+  } else {
+    cacheLife("hours");
+  }
 
   return (
     <div className="flex flex-col gap-4 rounded-2xl border border-line bg-white p-6">
@@ -19,7 +23,7 @@ export default async function GitHubCard() {
             <h3 className="flex-1 text-base leading-[19px] font-bold text-ink">GitHub activity</h3>
             <p className="text-[13px] leading-4 text-muted">{data.total} contributions in the last year</p>
           </div>
-          <div role="region" aria-label="Contribution graph" tabIndex={0} className="overflow-x-auto">
+          <div className="overflow-x-auto">
             <div className="flex w-max gap-[3px]">
               {data.weeks.map((week, w) => (
                 <div key={w} className="flex flex-col gap-[3px]">

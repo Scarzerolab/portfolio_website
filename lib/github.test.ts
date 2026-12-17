@@ -37,3 +37,33 @@ test("returns null on network error", async () => {
   globalThis.fetch = mock(async () => { throw new Error("offline"); }) as typeof fetch;
   expect(await getContributions("someone")).toBeNull();
 });
+
+test("returns null when a day has an invalid date", async () => {
+  const body = { total: { lastYear: 1 }, contributions: [{ date: "bad", count: 1, level: 1 }] };
+  globalThis.fetch = mock(async () => new Response(JSON.stringify(body), { status: 200 })) as typeof fetch;
+  expect(await getContributions("someone")).toBeNull();
+});
+
+test("returns null when a level is not a number", async () => {
+  const body = { total: { lastYear: 1 }, contributions: [{ date: "2026-01-04", count: 1, level: "high" }] };
+  globalThis.fetch = mock(async () => new Response(JSON.stringify(body), { status: 200 })) as typeof fetch;
+  expect(await getContributions("someone")).toBeNull();
+});
+
+test("clamps levels into 0..4", () => {
+  const contributions = [
+    { date: "2026-01-04", count: 1, level: 9 },
+    { date: "2026-01-05", count: 1, level: -3 },
+  ];
+  expect(shapeContributions({ total: { lastYear: 2 }, contributions }).weeks).toEqual([[4, 0, 0, 0, 0, 0, 0]]);
+});
+
+test("aborts a request that hangs", async () => {
+  let signal: AbortSignal | null | undefined;
+  globalThis.fetch = mock(async (_url: unknown, init?: RequestInit) => {
+    signal = init?.signal;
+    return new Response("{}", { status: 200 });
+  }) as typeof fetch;
+  await getContributions("someone");
+  expect(signal).toBeInstanceOf(AbortSignal);
+});

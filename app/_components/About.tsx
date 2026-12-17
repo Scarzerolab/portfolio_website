@@ -15,7 +15,7 @@ export default function About() {
       </div>
       <ul className="grid grid-cols-2 gap-4 lg:grid-cols-4">
         {facts.map((f) => (
-          <li key={f.value} className="flex flex-col gap-0.5">
+          <li key={f.label} className="flex flex-col gap-0.5">
             <p className="text-2xl leading-[29px] font-extrabold tracking-[-0.02em] text-ink">{f.value}</p>
             <p className="text-[13px] leading-4 text-muted">{f.label}</p>
           </li>
