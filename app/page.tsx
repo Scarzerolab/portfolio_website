@@ -5,6 +5,7 @@ import Experience from "./_components/Experience";
 import Footer from "./_components/Footer";
 import LeftColumn from "./_components/LeftColumn";
 import Navbar from "./_components/Navbar";
+import Projects from "./_components/Projects";
 
 export default function Home() {
   return (
@@ -15,7 +16,7 @@ export default function Home() {
         <div className="flex min-w-0 flex-col gap-24">
           <Experience />
           <Competencies />
-          <section id="projects" className="scroll-mt-28" />
+          <Projects />
           <section id="about" className="scroll-mt-28" />
           <section id="contact" className="scroll-mt-28" />
         </div>
