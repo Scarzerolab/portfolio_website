@@ -2,6 +2,7 @@ import Image from "next/image";
 import type { ComponentProps } from "react";
 import { links } from "@/content/links";
 import { site } from "@/content/site";
+import StickyColumn from "./StickyColumn";
 
 function MaybeLink({ href, ...props }: ComponentProps<"a">) {
   return href ? <a href={href} {...props} /> : <span {...props} />;
@@ -17,7 +18,7 @@ const socials = [
 export default function LeftColumn() {
   const { profile } = site;
   return (
-    <aside className="flex flex-col gap-[26px] lg:sticky lg:top-[120px] lg:self-start">
+    <StickyColumn>
       <Image
         src="/images/photo.webp"
         alt={profile.nameLines.join(" ")}
@@ -96,6 +97,6 @@ export default function LeftColumn() {
           </MaybeLink>
         ))}
       </div>
-    </aside>
+    </StickyColumn>
   );
 }
