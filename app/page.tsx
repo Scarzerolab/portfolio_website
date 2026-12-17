@@ -1,5 +1,6 @@
 import { site } from "@/content/site";
 import { searchEntries } from "@/lib/search";
+import About from "./_components/About";
 import Competencies from "./_components/Competencies";
 import Experience from "./_components/Experience";
 import Footer from "./_components/Footer";
@@ -17,7 +18,7 @@ export default function Home() {
           <Experience />
           <Competencies />
           <Projects />
-          <section id="about" className="scroll-mt-28" />
+          <About />
           <section id="contact" className="scroll-mt-28" />
         </div>
       </main>
