@@ -8,7 +8,7 @@ export default function About() {
       <h2 className="text-[26px] leading-[31px] font-bold tracking-[-0.02em] text-ink">About me</h2>
       <div className="flex flex-col gap-3.5">
         {paragraphs.map((p) => (
-          <p key={p} className="text-base leading-[1.65] text-body">
+          <p key={p} className="text-base leading-[26px] text-body">
             {p}
           </p>
         ))}
