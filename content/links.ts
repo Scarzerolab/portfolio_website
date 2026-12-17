@@ -14,14 +14,23 @@ export type Links = {
 };
 
 export const links: Links = {
-  x: null,
-  linkedin: null,
-  github: null,
-  githubUsername: null,
-  email: null,
-  calendly: null,
+  x: "https://x.com/trahwidhioxtan",
+  linkedin: "https://www.linkedin.com/in/trahwidhi-oxtan/",
+  github: "https://github.com/Scarzerolab",
+  githubUsername: "Scarzerolab",
+  email: "trahwidhi.oxtan17@gmail.com",
+  calendly: "https://calendly.com/trahwidhi-oxtan17/new-meeting",
   resume: null,
   viewAllExperience: null,
-  companies: { chaindox: null, mitraProdin: null, megatha: null },
-  projects: { nekotip: null, multos: null, pfm: null, bbw: null },
+  companies: {
+    chaindox: "https://chaindox.com/",
+    mitraProdin: "https://mitraprodin.com/id/",
+    megatha: "https://www.megatha.my.id/",
+  },
+  projects: {
+    nekotip: "https://4eamd-wiaaa-aaaal-artgq-cai.icp0.io",
+    multos: "https://multos.vercel.app/",
+    pfm: "https://github.com/Scarzerolab/pencatatan_keuangan",
+    bbw: "https://baliblockchainweeks.com/",
+  },
 };

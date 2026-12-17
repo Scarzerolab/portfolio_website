@@ -3,6 +3,9 @@ import type { ComponentProps } from "react";
 import { links } from "@/content/links";
 import { site } from "@/content/site";
 
+// this should be view details but for now make it view projects and for the future back view details with "blog" kinda page with the list of what i do and the tech stack and the problem it solve
+const projectLinkLabel = "View project";
+
 function ProjectLink({ href, ...props }: ComponentProps<"a">) {
   return href ? <a href={href} target="_blank" rel="noopener noreferrer" {...props} /> : <span {...props} />;
 }
@@ -63,10 +66,10 @@ export default function Projects() {
                 <div className="flex justify-end">
                   <ProjectLink
                     href={href}
-                    aria-label={href ? `View details: ${p.title}` : undefined}
+                    aria-label={href ? `${projectLinkLabel}: ${p.title}` : undefined}
                     className="text-sm leading-[17px] font-semibold text-muted"
                   >
-                    View details →
+                    {projectLinkLabel} →
                   </ProjectLink>
                 </div>
               </div>

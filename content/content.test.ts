@@ -18,6 +18,20 @@ test("every provided link is https, the resume path or a plain email", () => {
   if (links.email !== null) expect(links.email).toMatch(/^[^@\s]+@[^@\s]+$/);
 });
 
+test("only the resume and view-all-experience links may be missing", () => {
+  const { companies, projects, ...profile } = links;
+  const required = { ...profile, ...companies, ...projects };
+  const optional = ["resume", "viewAllExperience"];
+  const missing = Object.entries(required)
+    .filter(([key, url]) => url === null && !optional.includes(key))
+    .map(([key]) => key);
+  expect(missing).toEqual([]);
+});
+
+test("GitHub profile link and activity username belong to the same account", () => {
+  expect(links.github).toBe(`https://github.com/${links.githubUsername}`);
+});
+
 test("content matches design counts", () => {
   expect(site.experience.map(e => e.company)).toEqual(["ChainDoX", "Mitra Prodin", "Megatha Tech & Web3"]);
   expect(site.competencies).toHaveLength(10);
